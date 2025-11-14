@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>QUOTES</title>
+  <style>
+    body {
+      background-image: linear-gradient(to right, rgb(163, 241, 255), rgb(250, 211, 217), rgb(245, 179, 245));
+      margin-top: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.7);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 400px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: linear-gradient(to right, #a855f7, #ec4899);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #9333ea, #db2777);
+    }
+
+    #quote {
+      font-style: italic;
+      color: #333;
+      transition: opacity 0.5s ease;
+    }
+  </style>
+</head>
+
+<body>
+    <nav class="nav">
+             <a href="med.html">home</a>
+                <a href="quote 1.html">quote</a>
+                <a href="login.html">Login</a>
+            </nav>
+            
+            <div>
+  <section>
+    <h2>Daily Mindfulness Quote</h2>
+    <p id="quote">"Peace begins with a single breath."</p>
+    <button id="newQuoteBtn">New Quote</button>
+  </section>
+
+  <script>
+    const quotes = [
+      "Peace comes from within. Do not seek it without.",
+      "Breathe in calmness, breathe out stress.",
+      "The mind is everything. What you think, you become.",
+      "Inhale the future, exhale the past.",
+      "Be where your feet are.",
+      "Every moment is a fresh beginning.",
+      "Let go of what you can’t control.",
+      "Silence isn’t empty; it’s full of answers.",
+      "The present moment is the only reality."
+    ];
+
+    const quoteElement = document.getElementById("quote");
+    const newQuoteBtn = document.getElementById("newQuoteBtn");
+
+    newQuoteBtn.addEventListener("click", () => {
+      quoteElement.style.opacity = 0;
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        quoteElement.textContent = `"${quotes[randomIndex]}"`;
+        quoteElement.style.opacity = 1;
+      }, 300);
+    });
+  </script>
+            </div>
+</body>
+</html>
